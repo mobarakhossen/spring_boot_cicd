@@ -30,3 +30,11 @@ jobs:
 
       - name: Build and test with Maven
         run: mvn -B clean verify
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spring-boot-jar
+          path: target/*.jar
+          if-no-files-found: error
+          retention-days: 7
