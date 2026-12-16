@@ -1,3 +1,14 @@
 spring:
   application:
     name: spring-boot-cicd
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/demoservice}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
