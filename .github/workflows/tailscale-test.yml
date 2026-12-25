@@ -12,7 +12,6 @@ jobs:
   connection-test:
     name: Test Tailscale SSH Connectivity
     runs-on: ubuntu-latest
-
     steps:
       - name: Connect to Tailscale
         uses: tailscale/github-action@v4
