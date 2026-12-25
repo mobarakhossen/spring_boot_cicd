@@ -1,0 +1,29 @@
+
+name: Tailscale Connection Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  connection-test:
+    name: Test Tailscale SSH Connectivity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+
+      - name: Test SSH Port
+        run: |
+          echo "Testing SSH connection..."
+          timeout 5 bash -c \
+            '</dev/tcp/100.88.207.78/22'
+          echo "SSH port is reachable!"
